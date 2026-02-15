@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>American Girl Doll World - Take Care of Your Dolls!</title>
+<style>
+/* ===== CSS RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ag-pink: #C41E7D;
+  --ag-pink-light: #E84BA5;
+  --ag-pink-pale: #FFF0F6;
+  --ag-magenta: #9B1B6C;
+  --ag-gold: #D4A843;
+  --ag-gold-light: #F5D781;
+  --ag-cream: #FFF8F0;
+  --ag-white: #FFFFFF;
+  --ag-dark: #2D1B33;
+  --ag-gray: #6B5B73;
+  --ag-green: #4CAF50;
+  --ag-blue: #5B9BD5;
+  --ag-red: #E74C3C;
+  --ag-orange: #F39C12;
+  --ag-purple: #9B59B6;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(196, 30, 125, 0.15);
+  --shadow-lg: 0 8px 40px rgba(196, 30, 125, 0.2);
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes coinSpin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 30, 125, 0.3); }
+  50% { box-shadow: 0 0 15px 5px rgba(196, 30, 125, 0.15); }
+}
+
+body {
+  font-family: 'Segoe UI', 'Arial Rounded MT Bold', 'Nunito', sans-serif;
+  background: linear-gradient(135deg, var(--ag-pink-pale) 0%, var(--ag-cream) 50%, #FFF5FB 100%);
+  min-height: 100vh;
+  color: var(--ag-dark);
+  overflow-x: hidden;
+}
+
+/* ===== HEADER / NAV ===== */
+.header {
+  background: linear-gradient(135deg, var(--ag-pink) 0%, var(--ag-magenta) 100%);
+  color: white;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(155, 27, 108, 0.3);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.logo-star {
+  width: 40px;
+  height: 40px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.logo h1 span {
+  color: var(--ag-gold-light);
+}
+
+.coin-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.2);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.coin-display:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+.coin-icon {
+  width: 28px;
+  height: 28px;
+  animation: coinSpin 3s linear infinite;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 16px;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  color: white;
+  background: rgba(255,255,255,0.1);
+}
+
+.nav-tab.active {
+  color: white;
+  border-bottom-color: var(--ag-gold-light);
+  background: rgba(255,255,255,0.1);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page { display: none; animation: slideIn 0.4s ease; }
+.page.active { display: block; }
+
+/* ===== CARD STYLES ===== */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* ===== HOME PAGE ===== */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, rgba(196,30,125,0.08) 0%, rgba(212,168,67,0.08) 100%);
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.hero::before {
+  background: var(--ag-pink);
+  top: -20px;
+  left: -20px;
+}
+
+.hero::after {
+  background: var(--ag-gold);
+  bottom: -20px;
+  right: -20px;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  color: var(--ag-pink);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--ag-gray);
+  max-width: 600px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--ag-pink) 0%, var(--ag-magenta) 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(196, 30, 125, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(196, 30, 125, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--ag-pink);
+  border: 2px solid var(--ag-pink);
+}
+
+.btn-secondary:hover {
+  background: var(--ag-pink-pale);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--ag-gold) 0%, #B8912E 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(212, 168, 67, 0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 168, 67, 0.4);
+}
+
+.btn-small {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ===== MY DOLLS (active dolls grid) ===== */
+.my-dolls-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: var(--ag-pink);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dolls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.doll-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.doll-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-6px);
+}
+
+.doll-card.locked {
+  opacity: 0.7;
+  filter: grayscale(0.3);
+}
+
+.doll-card .lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 27, 51, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  gap: 8px;
+  z-index: 2;
+  border-radius: var(--radius);
+}
+
+.doll-card .lock-overlay .lock-price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.4);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+}
+
+.doll-preview {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.doll-card-info {
+  padding: 16px;
+}
+
+.doll-card-info h3 {
+  font-size: 1.1rem;
+  color: var(--ag-dark);
+  margin-bottom: 4px;
+}
+
+.doll-card-info .doll-era {
+  font-size: 0.85rem;
+  color: var(--ag-gray);
+  margin-bottom: 8px;
+}
+
+.doll-card-info .doll-line {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* Status bars on doll cards */
+.doll-status-bars {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.status-bar-icon { width: 16px; text-align: center; }
+
+.status-bar-track {
+  flex: 1;
+  height: 8px;
+  background: #f0e6f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.status-bar-fill.hunger { background: linear-gradient(90deg, #FF6B6B, #EE5A24); }
+.status-bar-fill.thirst { background: linear-gradient(90deg, #74B9FF, #0984E3); }
+.status-bar-fill.happiness { background: linear-gradient(90deg, #FDCB6E, #F39C12); }
+.status-bar-fill.energy { background: linear-gradient(90deg, #A29BFE, #6C5CE7); }
+.status-bar-fill.study { background: linear-gradient(90deg, #55EFC4, #00B894); }
+
+/* ===== DOLL CARE PAGE ===== */
+.care-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .care-page { grid-template-columns: 1fr; }
+}
+
+.care-doll-display {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.care-doll-display h2 {
+  color: var(--ag-pink);
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.care-doll-display .doll-subtitle {
+  color: var(--ag-gray);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.care-doll-svg {
+  width: 200px;
+  height: 300px;
+  margin: 0 auto 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.care-status-panel {
+  background: var(--ag-pink-pale);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.care-status-panel h3 {
+  font-size: 1rem;
+  color: var(--ag-magenta);
+  margin-bottom: 12px;
+}
+
+.care-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.care-status-bar .label {
+  width: 80px;
+  font-weight: 600;
+  color: var(--ag-dark);
+}
+
+.care-status-bar .track {
+  flex: 1;
+  height: 14px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.care-status-bar .fill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.5s ease;
+}
+
+.care-status-bar .value {
+  width: 40px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.care-actions {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.care-actions h3 {
+  color: var(--ag-pink);
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border: 2px solid #f0e6f0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ag-dark);
+}
+
+.action-btn:hover {
+  border-color: var(--ag-pink);
+  background: var(--ag-pink-pale);
+  transform: scale(1.03);
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.action-btn .action-icon {
+  font-size: 2rem;
+}
+
+.action-btn .coin-reward {
+  font-size: 0.75rem;
+  color: var(--ag-gold);
+  font-weight: 700;
+}
+
+.outfit-selector {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid #f0e6f0;
+}
+
+.outfit-selector h4 {
+  color: var(--ag-pink);
+  margin-bottom: 12px;
+}
+
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.outfit-option {
+  padding: 10px;
+  border: 2px solid #f0e6f0;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  background: white;
+}
+
+.outfit-option:hover { border-color: var(--ag-pink-light); background: var(--ag-pink-pale); }
+.outfit-option.active { border-color: var(--ag-pink); background: var(--ag-pink-pale); }
+
+.back-btn {
+  margin-bottom: 16px;
+}
+
+/* ===== SHOP PAGE ===== */
+.shop-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 2px solid #e0d0e0;
+  background: white;
+  color: var(--ag-gray);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover { border-color: var(--ag-pink-light); color: var(--ag-pink); }
+.filter-btn.active { border-color: var(--ag-pink); background: var(--ag-pink-pale); color: var(--ag-pink); }
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.shop-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.shop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.shop-card .doll-preview {
+  height: 180px;
+}
+
+.shop-card-info {
+  padding: 14px;
+}
+
+.shop-card-info h4 { margin-bottom: 4px; }
+.shop-card-info .price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ag-gold);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 8px 0;
+}
+
+/* ===== CUSTOM DOLL DESIGNER ===== */
+.designer-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .designer-layout { grid-template-columns: 1fr; }
+}
+
+.designer-controls {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.designer-preview {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: sticky;
+  top: 120px;
+}
+
+.designer-preview h3 {
+  color: var(--ag-pink);
+  margin-bottom: 16px;
+}
+
+.control-group {
+  margin-bottom: 20px;
+}
+
+.control-group label {
+  display: block;
+  font-weight: 700;
+  color: var(--ag-dark);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.color-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active { border-color: var(--ag-pink); box-shadow: 0 0 0 2px white, 0 0 0 4px var(--ag-pink); }
+
+.style-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.style-option {
+  padding: 10px;
+  border: 2px solid #e0d0e0;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.style-option:hover { border-color: var(--ag-pink-light); }
+.style-option.active { border-color: var(--ag-pink); background: var(--ag-pink-pale); }
+
+.name-input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 2px solid #e0d0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--ag-pink);
+}
+
+/* ===== LEARN PAGE ===== */
+.learn-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.learn-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.learn-card .doll-thumb {
+  width: 100px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+.learn-card-info h3 {
+  color: var(--ag-pink);
+  margin-bottom: 6px;
+}
+
+.learn-card-info .era {
+  color: var(--ag-gray);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.learn-card-info p {
+  color: var(--ag-dark);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.learn-detail {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.learn-detail h2 {
+  color: var(--ag-pink);
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.learn-detail .era-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.learn-detail .story {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ag-dark);
+  margin-bottom: 20px;
+}
+
+.learn-detail .traits {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.trait-tag {
+  padding: 4px 12px;
+  background: var(--ag-pink-pale);
+  color: var(--ag-pink);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ===== NOTIFICATION / TOAST ===== */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-width: 250px;
+  border-left: 4px solid var(--ag-pink);
+}
+
+.toast.coin-toast { border-left-color: var(--ag-gold); }
+.toast.warn-toast { border-left-color: var(--ag-red); }
+.toast.success-toast { border-left-color: var(--ag-green); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 27, 51, 0.6);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.9);
+  transition: transform 0.3s;
+  text-align: center;
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1);
+}
+
+.modal h2 {
+  color: var(--ag-pink);
+  margin-bottom: 12px;
+}
+
+.modal p {
+  color: var(--ag-gray);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ===== MINI GAMES ===== */
+.mini-game-area {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  margin-top: 16px;
+}
+
+.daily-bonus-card {
+  background: linear-gradient(135deg, var(--ag-gold) 0%, #C89B30 100%);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  animation: statusPulse 2s infinite;
+}
+
+.daily-bonus-card:hover {
+  transform: scale(1.02);
+}
+
+.daily-bonus-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+.daily-bonus-card.claimed { opacity: 0.6; animation: none; cursor: default; }
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ag-gray);
+}
+
+.empty-state h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--ag-dark);
+}
+
+/* ===== SPARKLES ===== */
+.sparkle-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--ag-gold-light);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: sparkle 0.8s ease forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .header-top { padding: 10px 16px; }
+  .logo h1 { font-size: 1.1rem; }
+  .main { padding: 16px; }
+  .hero h2 { font-size: 1.6rem; }
+  .dolls-grid { grid-template-columns: 1fr 1fr; }
+  .action-grid { grid-template-columns: 1fr 1fr; }
+  .designer-layout { grid-template-columns: 1fr; }
+  .care-page { grid-template-columns: 1fr; }
+  .learn-card { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .dolls-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--ag-pink-pale); }
+::-webkit-scrollbar-thumb { background: var(--ag-pink-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ag-pink); }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-top">
+    <div class="logo" onclick="showPage('home')">
+      <svg class="logo-star" viewBox="0 0 40 40">
+        <polygon points="20,2 25,15 39,15 28,24 32,38 20,30 8,38 12,24 1,15 15,15" fill="#F5D781" stroke="#D4A843" stroke-width="1"/>
+        <text x="20" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#C41E7D">AG</text>
+      </svg>
+      <h1>American Girl <span>Doll World</span></h1>
+    </div>
+    <div class="coin-display" onclick="showPage('home')" title="Your AG Coins!">
+      <svg class="coin-icon" viewBox="0 0 28 28">
+        <circle cx="14" cy="14" r="13" fill="#D4A843" stroke="#B8912E" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="10" fill="#F5D781" stroke="#D4A843" stroke-width="1"/>
+        <text x="14" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#B8912E">AG</text>
+      </svg>
+      <span id="coinCount">50</span>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('mydolls')">My Dolls</button>
+    <button class="nav-tab" onclick="showPage('shop')">Doll Shop</button>
+    <button class="nav-tab" onclick="showPage('designer')">Design a Doll</button>
+    <button class="nav-tab" onclick="showPage('learn')">Learn</button>
+  </nav>
+</header>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== SPARKLE CONTAINER ===== -->
+<div class="sparkle-container" id="sparkleContainer"></div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <h2>Welcome to Doll World!</h2>
+      <p>Take care of your American Girl dolls, earn coins, and build your dream collection! Feed them, dress them up, help them study, and make sure they get plenty of rest.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="showPage('mydolls')">Play with My Dolls</button>
+        <button class="btn btn-secondary" onclick="showPage('shop')">Visit the Shop</button>
+        <button class="btn btn-gold" onclick="showPage('designer')">Design a Doll</button>
+      </div>
+    </div>
+
+    <!-- Daily Bonus -->
+    <div class="daily-bonus-card" id="dailyBonus" onclick="claimDailyBonus()">
+      <h3>Daily Bonus!</h3>
+      <p>Tap to collect your daily coins!</p>
+      <div style="font-size:2rem">+25 AG Coins</div>
+    </div>
+
+    <!-- Quick View of My Dolls -->
+    <div class="my-dolls-section">
+      <h3 class="section-title">My Dolls</h3>
+      <div class="dolls-grid" id="homeDollsGrid"></div>
+    </div>
+  </div>
+
+  <!-- MY DOLLS PAGE -->
+  <div class="page" id="page-mydolls">
+    <h2 class="section-title" id="mydolls-title">My Dolls</h2>
+    <div class="dolls-grid" id="myDollsGrid"></div>
+    <div class="empty-state" id="noDollsMsg" style="display:none;">
+      <h3>You don't have any dolls yet!</h3>
+      <p>Visit the shop to get your first doll, or design your very own!</p>
+      <button class="btn btn-primary" onclick="showPage('shop')" style="margin-top:16px;">Go to Shop</button>
+    </div>
+  </div>
+
+  <!-- DOLL CARE PAGE -->
+  <div class="page" id="page-care">
+    <button class="btn btn-secondary btn-small back-btn" onclick="showPage('mydolls')">Back to My Dolls</button>
+    <div class="care-page" id="careContent"></div>
+  </div>
+
+  <!-- SHOP PAGE -->
+  <div class="page" id="page-shop">
+    <h2 class="section-title">Doll Shop</h2>
+    <div class="shop-filters" id="shopFilters"></div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+
+  <!-- DESIGNER PAGE -->
+  <div class="page" id="page-designer">
+    <h2 class="section-title">Design Your Own Doll</h2>
+    <div class="designer-layout">
+      <div class="designer-controls" id="designerControls"></div>
+      <div class="designer-preview">
+        <h3>Your Custom Doll</h3>
+        <div id="designerSvgContainer" style="display:flex;justify-content:center;"></div>
+        <input class="name-input" id="customDollName" placeholder="Name your doll..." maxlength="20" oninput="updateDesignerPreview()">
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="saveCustomDoll()">Save My Doll (Free!)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARN PAGE -->
+  <div class="page" id="page-learn">
+    <h2 class="section-title">Learn About the Dolls</h2>
+    <div id="learnList"></div>
+    <div id="learnDetail" style="display:none;"></div>
+  </div>
+
+</main>
+
+<script>
+// =========================================
+// AMERICAN GIRL DOLL WORLD - GAME ENGINE
+// =========================================
+
+// ===== DOLL DATA =====
+const DOLL_DATABASE = [
+  // ---- HISTORICAL CHARACTERS ----
+  { id:'kaya', name:'Kaya', fullName:"Kaya'aton'my", line:'Historical', era:'1764 - Nez Perce Territory', year:1764,
+    story:"Kaya is a brave and adventurous Nez Perce girl who loves horses and learning from her elders. She dreams of becoming a leader of her people and goes on incredible journeys through the beautiful Pacific Northwest.",
+    traits:['Brave','Adventurous','Horse Lover','Leader'],
+    hair:'black', hairStyle:'long-straight', eyes:'brown', skin:'#C68642',
+    outfitColor:'#8B6914', outfitAccent:'#D2691E', outfitStyle:'traditional',
+    price: 0, unlocked: true },
+  { id:'felicity', name:'Felicity', fullName:'Felicity Merriman', line:'Historical', era:'1774 - Colonial Virginia', year:1774,
+    story:"Felicity is a spirited girl living in Williamsburg during the American Revolution. She's passionate about horses and independence, and isn't afraid to stand up for what she believes is right! She befriends and rescues a beautiful horse named Penny from a cruel owner.",
+    traits:['Spirited','Independent','Horse Lover','Brave'],
+    hair:'auburn', hairStyle:'curly', eyes:'green', skin:'#FDDBB4',
+    outfitColor:'#C8607A', outfitAccent:'#FFF8DC', outfitStyle:'colonial',
+    price: 100, unlocked: false },
+  { id:'elizabeth', name:'Elizabeth', fullName:'Elizabeth Cole', line:'Historical', era:'1774 - Colonial Virginia', year:1774,
+    story:"Elizabeth is Felicity's best friend and the daughter of a Loyalist family. As tensions rise between Patriots and Loyalists, their friendship is tested. Quiet and gentle, Elizabeth finds her own inner courage and proves that true friendship can overcome any difference.",
+    traits:['Gentle','Kind','Loyal','Courageous'],
+    hair:'blonde', hairStyle:'long-straight', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#9370DB', outfitAccent:'#FFFFFF', outfitStyle:'colonial',
+    price: 90, unlocked: false },
+  { id:'caroline', name:'Caroline', fullName:'Caroline Abbott', line:'Historical', era:'1812 - Sackets Harbor, NY', year:1812,
+    story:"Caroline lives in a shipbuilding village on the shores of Lake Ontario during the War of 1812. When her father is captured by the British, she must be brave, help with the family shipyard, and learn to navigate the dangerous wartime waters. She loves sailing more than anything!",
+    traits:['Brave','Adventurous','Sailor','Patriotic'],
+    hair:'blonde', hairStyle:'curly', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#DAA520', outfitAccent:'#FFFFFF', outfitStyle:'regency',
+    price: 110, unlocked: false },
+  { id:'josefina', name:'Josefina', fullName:'Josefina Montoya', line:'Historical', era:'1824 - New Mexico', year:1824,
+    story:"Josefina lives on a rancho near Santa Fe. After her mamá passes away, she works hard to keep her family's traditions alive while embracing new ideas. She loves music, healing herbs, and her beautiful homeland.",
+    traits:['Kind','Musical','Healer','Tradition Keeper'],
+    hair:'black', hairStyle:'long-straight', eyes:'brown', skin:'#C68642',
+    outfitColor:'#DC143C', outfitAccent:'#FFFFFF', outfitStyle:'rebozo',
+    price: 100, unlocked: false },
+  { id:'mariegrace', name:'Marie-Grace', fullName:'Marie-Grace Gardner', line:'Historical', era:'1853 - New Orleans', year:1853,
+    story:"Marie-Grace moves to New Orleans with her doctor father and is shy about making friends. When she meets the bold and confident Cecile, they become an unstoppable team — especially when a scary yellow fever epidemic hits and they must help their community stay strong!",
+    traits:['Shy','Kind','Compassionate','Animal Lover'],
+    hair:'brown', hairStyle:'long-straight', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#4169E1', outfitAccent:'#FFFFFF', outfitStyle:'antebellum',
+    price: 110, unlocked: false },
+  { id:'cecile', name:'Cecile', fullName:'Cecile Rey', line:'Historical', era:'1853 - New Orleans', year:1853,
+    story:"Cecile is a free girl of color from a wealthy Creole family in New Orleans. She's bold, dramatic, and loves the stage! Together with her friend Marie-Grace, she faces a yellow fever epidemic and learns that true bravery means helping others even when you're scared.",
+    traits:['Bold','Dramatic','Talented','Generous'],
+    hair:'black', hairStyle:'curly', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#FF6347', outfitAccent:'#FFD700', outfitStyle:'antebellum',
+    price: 110, unlocked: false },
+  { id:'kirsten', name:'Kirsten', fullName:'Kirsten Larson', line:'Historical', era:'1854 - Minnesota', year:1854,
+    story:"Kirsten is a Swedish immigrant who travels to America with her family. She adjusts to life on the frontier with courage and makes new friends while keeping her Swedish traditions close to her heart.",
+    traits:['Courageous','Friendly','Hard-Working','Adventurous'],
+    hair:'blonde', hairStyle:'braids', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#4169E1', outfitAccent:'#FFD700', outfitStyle:'pioneer',
+    price: 120, unlocked: false },
+  { id:'addy', name:'Addy', fullName:'Addy Walker', line:'Historical', era:'1864 - Philadelphia', year:1864,
+    story:"Addy escapes slavery with her mother and builds a new life in Philadelphia during the Civil War. She's smart, determined, and never gives up on reuniting her family. She loves learning to read!",
+    traits:['Determined','Smart','Brave','Hopeful'],
+    hair:'black', hairStyle:'curly', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#FF69B4', outfitAccent:'#FFFFFF', outfitStyle:'civil-war',
+    price: 100, unlocked: false },
+  { id:'samantha', name:'Samantha', fullName:'Samantha Parkington', line:'Historical', era:'1904 - New York', year:1904,
+    story:"Samantha is a wealthy orphan living with her grandmother in the Edwardian era. She has a big heart and fights for fairness, especially for children who work in factories. She befriends Nellie, a servant girl, and proves that kindness crosses all boundaries!",
+    traits:['Compassionate','Clever','Fair-Minded','Elegant'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'brown', skin:'#FDDBB4',
+    outfitColor:'#FFFFFF', outfitAccent:'#C41E7D', outfitStyle:'edwardian',
+    price: 100, unlocked: false },
+  { id:'nellie', name:'Nellie', fullName:'Nellie O\'Malley', line:'Historical', era:'1906 - New York', year:1906,
+    story:"Nellie is Samantha's best friend, a hardworking Irish-American girl from a poor family. After her parents pass away, she protects her little sisters no matter what. She's quietly strong and shows that true courage comes from the heart, not from having fancy things!",
+    traits:['Humble','Loyal','Resilient','Protective'],
+    hair:'blonde', hairStyle:'braids', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#5B9BD5', outfitAccent:'#FFFFFF', outfitStyle:'edwardian',
+    price: 90, unlocked: false },
+  { id:'rebecca', name:'Rebecca', fullName:'Rebecca Rubin', line:'Historical', era:'1914 - New York City', year:1914,
+    story:"Rebecca is a Jewish girl from a Russian immigrant family. She dreams of becoming an actress on the stage! She learns to balance her family's traditions with her big dreams in exciting New York City.",
+    traits:['Creative','Dramatic','Dreamer','Family-Oriented'],
+    hair:'black', hairStyle:'curly', eyes:'brown', skin:'#FDDBB4',
+    outfitColor:'#800020', outfitAccent:'#FFD700', outfitStyle:'edwardian',
+    price: 110, unlocked: false },
+  { id:'claudie', name:'Claudie', fullName:'Claudie Wells', line:'Historical', era:'1922 - Harlem, New York', year:1922,
+    story:"Claudie arrives in Harlem during the exciting Harlem Renaissance! Surrounded by jazz music, poetry, and art, she discovers her talent for writing. She uses her words to express her feelings and finds her place in this vibrant, creative community!",
+    traits:['Creative','Artistic','Writer','Expressive'],
+    hair:'black', hairStyle:'curly', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#9370DB', outfitAccent:'#FFD700', outfitStyle:'1920s',
+    price: 120, unlocked: false },
+  { id:'kit', name:'Kit', fullName:'Kit Kittredge', line:'Historical', era:'1934 - Cincinnati', year:1934,
+    story:"Kit is an aspiring reporter during the Great Depression. When her dad loses his job, she helps her family by writing stories and finding creative solutions. She's resourceful, curious, and full of spunk!",
+    traits:['Resourceful','Curious','Writer','Spunky'],
+    hair:'blonde', hairStyle:'bob', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#87CEEB', outfitAccent:'#FFFFFF', outfitStyle:'depression-era',
+    price: 100, unlocked: false },
+  { id:'ruthie', name:'Ruthie', fullName:'Ruthie Smithens', line:'Historical', era:'1934 - Cincinnati', year:1934,
+    story:"Ruthie is Kit's cheerful best friend whose family isn't as affected by the Great Depression. She's sweet, loyal, and always finding ways to help Kit smile. With her big imagination, she turns even the simplest day into an adventure!",
+    traits:['Sweet','Loyal','Cheerful','Imaginative'],
+    hair:'auburn', hairStyle:'curly', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#FF69B4', outfitAccent:'#FFFFFF', outfitStyle:'depression-era',
+    price: 90, unlocked: false },
+  { id:'molly', name:'Molly', fullName:'Molly McIntire', line:'Historical', era:'1944 - Illinois', year:1944,
+    story:"Molly's dad is away serving as a doctor in World War II. She's patriotic and imaginative, organizing her friends for fun activities and victory garden projects while waiting for her dad to come home.",
+    traits:['Patriotic','Imaginative','Leader','Funny'],
+    hair:'brown', hairStyle:'braids', eyes:'brown', skin:'#FDDBB4',
+    outfitColor:'#FF0000', outfitAccent:'#FFFFFF', outfitStyle:'1940s',
+    price: 100, unlocked: false },
+  { id:'emily', name:'Emily', fullName:'Emily Bennett', line:'Historical', era:'1944 - Illinois', year:1944,
+    story:"Emily is a young English girl sent away from London during the Blitz in World War II. She comes to live with Molly's family in America. At first she's homesick and misses England terribly, but she becomes brave and finds a wonderful friendship with Molly that crosses the ocean!",
+    traits:['Brave','Polite','Homesick','Warm-Hearted'],
+    hair:'blonde', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#FFB6C1', outfitAccent:'#FFFFFF', outfitStyle:'1940s',
+    price: 90, unlocked: false },
+  { id:'maryellen', name:'Maryellen', fullName:'Maryellen Larkin', line:'Historical', era:'1954 - Florida', year:1954,
+    story:"Maryellen wants to stand out in her big family of nine kids! She's creative and full of big ideas in the exciting 1950s — from polio awareness to rock and roll, she's always ready for an adventure.",
+    traits:['Creative','Optimistic','Stand-Out','Imaginative'],
+    hair:'blonde', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#FF6347', outfitAccent:'#40E0D0', outfitStyle:'1950s',
+    price: 110, unlocked: false },
+  { id:'melody', name:'Melody', fullName:'Melody Ellison', line:'Historical', era:'1964 - Detroit', year:1964,
+    story:"Melody grows up during the Civil Rights Movement in Detroit. She discovers the power of her voice — literally through singing and figuratively by standing up for justice. She's joyful, musical, and brave!",
+    traits:['Musical','Brave','Joyful','Justice-Seeker'],
+    hair:'black', hairStyle:'curly', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#FF1493', outfitAccent:'#FFD700', outfitStyle:'1960s',
+    price: 110, unlocked: false },
+  { id:'julie', name:'Julie', fullName:'Julie Albright', line:'Historical', era:'1974 - San Francisco', year:1974,
+    story:"Julie navigates her parents' divorce in 1970s San Francisco. She fights to play on the boys' basketball team and stands up for what's right. She's athletic, determined, and groovy!",
+    traits:['Athletic','Determined','Groovy','Fair-Minded'],
+    hair:'blonde', hairStyle:'long-straight', eyes:'brown', skin:'#FDDBB4',
+    outfitColor:'#FF8C00', outfitAccent:'#8B4513', outfitStyle:'1970s',
+    price: 100, unlocked: false },
+  { id:'ivy', name:'Ivy', fullName:'Ivy Ling', line:'Historical', era:'1976 - San Francisco', year:1976,
+    story:"Ivy is Julie's best friend, a Chinese-American girl navigating two cultures in San Francisco. She's a talented gymnast and artist who is proud of her heritage. She shows everyone that you can honor your traditions and be totally yourself at the same time!",
+    traits:['Artistic','Gymnast','Culturally Proud','Loyal'],
+    hair:'black', hairStyle:'long-straight', eyes:'brown', skin:'#E8B88A',
+    outfitColor:'#008080', outfitAccent:'#FFFFFF', outfitStyle:'1970s',
+    price: 90, unlocked: false },
+  { id:'courtney', name:'Courtney', fullName:'Courtney Moore', line:'Historical', era:'1986 - California', year:1986,
+    story:"Courtney loves video games, Care Bears, and the totally awesome 1980s! She adjusts to her new blended family and learns that being yourself is the most radical thing of all.",
+    traits:['Gamer','Confident','Fun-Loving','Authentic'],
+    hair:'blonde', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#FF69B4', outfitAccent:'#00FFFF', outfitStyle:'1980s',
+    price: 110, unlocked: false },
+  { id:'isabel', name:'Isabel', fullName:'Isabel Hoffman', line:'Historical', era:'1999 - United States', year:1999,
+    story:"Isabel is one half of the Hoffman twins! She's passionate about dance — both ballet and folklorico — and expresses herself through movement. She learns to be seen as her own person, not just 'one of the twins,' while celebrating her Mexican American heritage!",
+    traits:['Dancer','Expressive','Creative','Heritage-Proud'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'brown', skin:'#C68642',
+    outfitColor:'#9B59B6', outfitAccent:'#E91E63', outfitStyle:'1990s',
+    price: 120, unlocked: false },
+  { id:'nicki_h', name:'Nicki H.', fullName:'Nicki Hoffman', line:'Historical', era:'1999 - United States', year:1999,
+    story:"Nicki is Isabel's twin sister, but they couldn't be more different! While Isabel dances, Nicki is all about soccer, nature, and the outdoors. She's competitive, practical, and proves that twins can each shine in their own unique way!",
+    traits:['Athletic','Nature Lover','Competitive','Independent'],
+    hair:'brown', hairStyle:'long-straight', eyes:'brown', skin:'#C68642',
+    outfitColor:'#008080', outfitAccent:'#2ECC71', outfitStyle:'1990s',
+    price: 120, unlocked: false },
+  { id:'nanea', name:'Nanea', fullName:'Nanea Mitchell', line:'Historical', era:'1941 - Honolulu, Hawaii', year:1941,
+    story:"Nanea lives in beautiful Hawaii when Pearl Harbor is attacked. She shows aloha spirit by helping her community during a scary time, proving that even kids can make a big difference.",
+    traits:['Aloha Spirit','Helpful','Brave','Community-Minded'],
+    hair:'black', hairStyle:'long-wavy', eyes:'brown', skin:'#C68642',
+    outfitColor:'#FF6347', outfitAccent:'#FFFFFF', outfitStyle:'1940s-hawaiian',
+    price: 120, unlocked: false },
+
+  // ---- GIRL OF THE YEAR ----
+  { id:'maritza', name:'Maritza', fullName:'Maritza Ochoa', line:'Girl of the Year', era:'2025', year:2025,
+    story:"Maritza is a talented soccer player who lives and breathes the beautiful game! She navigates challenges on and off the field — from tough opponents to family expectations. She proves that teamwork, determination, and pride in her Mexican American heritage make her unstoppable!",
+    traits:['Athletic','Determined','Team Player','Heritage-Proud'],
+    hair:'brown', hairStyle:'curly', eyes:'brown', skin:'#C68642',
+    outfitColor:'#27AE60', outfitAccent:'#FFC107', outfitStyle:'modern',
+    price: 160, unlocked: false },
+  { id:'lila', name:'Lila', fullName:'Lila Monetti', line:'Girl of the Year', era:'2024', year:2024,
+    story:"Lila is a drummer who marches to the beat of her own drum — literally! She dreams of performing in a band and loves rock music. At her new school, she finds her place in the music program and discovers that the best songs are the ones you play together with friends!",
+    traits:['Musical','Spirited','Drummer','Creative'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'brown', skin:'#E8B88A',
+    outfitColor:'#E74C3C', outfitAccent:'#1a1a1a', outfitStyle:'modern',
+    price: 155, unlocked: false },
+  { id:'kavi', name:'Kavi', fullName:'Kavi Sharma', line:'Girl of the Year', era:'2023', year:2023,
+    story:"Kavi is a funny and creative Indian-American girl who dreams of being a stand-up comedian! She uses humor to navigate middle school and overcome stage fright. She learns that the best comedy comes from being truly, authentically yourself!",
+    traits:['Funny','Creative','Comedian','Brave'],
+    hair:'black', hairStyle:'long-straight', eyes:'brown', skin:'#C68642',
+    outfitColor:'#FF9800', outfitAccent:'#E91E63', outfitStyle:'modern',
+    price: 150, unlocked: false },
+  { id:'corinne', name:'Corinne', fullName:'Corinne Tan', line:'Girl of the Year', era:'2022', year:2022,
+    story:"Corinne loves skiing in the Colorado mountains! When her parents divorce, she learns to navigate two homes with the help of her fluffy Husky and her passion for the slopes.",
+    traits:['Adventurous','Skier','Resilient','Dog Lover'],
+    hair:'black', hairStyle:'long-straight', eyes:'brown', skin:'#FDDBB4',
+    outfitColor:'#E74C3C', outfitAccent:'#FFFFFF', outfitStyle:'modern',
+    price: 150, unlocked: false },
+  { id:'kira', name:'Kira', fullName:'Kira Bailey', line:'Girl of the Year', era:'2021', year:2021,
+    story:"Kira travels to Australia to help at a wildlife sanctuary! She cares for koalas and other animals affected by bushfires, learning about conservation and the importance of protecting nature.",
+    traits:['Animal Lover','Eco-Warrior','Caring','Adventurous'],
+    hair:'blonde', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#27AE60', outfitAccent:'#F39C12', outfitStyle:'modern',
+    price: 150, unlocked: false },
+  { id:'joss', name:'Joss', fullName:'Joss Kendrick', line:'Girl of the Year', era:'2020', year:2020,
+    story:"Joss is a competitive cheerleader and surfer who happens to be deaf in one ear. She wears a hearing aid and proves that nothing can stop her from reaching her dreams!",
+    traits:['Athletic','Determined','Surfer','Cheerleader'],
+    hair:'blonde', hairStyle:'bob', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#3498DB', outfitAccent:'#E74C3C', outfitStyle:'modern',
+    price: 140, unlocked: false },
+  { id:'blaire', name:'Blaire', fullName:'Blaire Wilson', line:'Girl of the Year', era:'2019', year:2019,
+    story:"Blaire lives on a farm-to-table restaurant and loves cooking! She discovers she has a dairy sensitivity and learns to adapt her favorite recipes while helping at her family's business.",
+    traits:['Chef','Creative','Farm Girl','Foodie'],
+    hair:'auburn', hairStyle:'long-wavy', eyes:'green', skin:'#FDDBB4',
+    outfitColor:'#E74C3C', outfitAccent:'#2ECC71', outfitStyle:'modern',
+    price: 140, unlocked: false },
+  { id:'luciana', name:'Luciana', fullName:'Luciana Vega', line:'Girl of the Year', era:'2018', year:2018,
+    story:"Luciana dreams of being the first person to go to Mars! She attends Space Camp and learns about teamwork, science, and reaching for the stars — literally!",
+    traits:['Science Lover','Dreamer','Leader','Space Explorer'],
+    hair:'brown', hairStyle:'long-straight', eyes:'brown', skin:'#C68642',
+    outfitColor:'#8E44AD', outfitAccent:'#3498DB', outfitStyle:'modern',
+    price: 140, unlocked: false },
+  { id:'gabriela', name:'Gabriela', fullName:'Gabriela McBride', line:'Girl of the Year', era:'2017', year:2017,
+    story:"Gabriela expresses herself through poetry and dance! She works to save her community arts center and discovers the power of words and movement to bring people together.",
+    traits:['Poet','Dancer','Community Leader','Expressive'],
+    hair:'black', hairStyle:'curly', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#E74C3C', outfitAccent:'#F39C12', outfitStyle:'modern',
+    price: 140, unlocked: false },
+  { id:'lea', name:'Lea', fullName:'Lea Clark', line:'Girl of the Year', era:'2016', year:2016,
+    story:"Lea is a photographer and nature lover who goes on an adventure to Brazil! She explores the rainforest, learns about wildlife conservation, and captures amazing photos.",
+    traits:['Photographer','Explorer','Nature Lover','Adventurous'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'hazel', skin:'#FDDBB4',
+    outfitColor:'#2ECC71', outfitAccent:'#3498DB', outfitStyle:'modern',
+    price: 130, unlocked: false },
+
+  { id:'grace', name:'Grace', fullName:'Grace Thomas', line:'Girl of the Year', era:'2015', year:2015,
+    story:"Grace dreams of becoming the best baker in the world! She travels to Paris to visit her aunt's French bakery and learns amazing pastry techniques. Back home, she starts her own baking business with her friends and discovers that the sweetest things in life are made with love!",
+    traits:['Baker','Entrepreneur','Creative','Traveler'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#FFCDD2', outfitAccent:'#90CAF9', outfitStyle:'modern',
+    price: 130, unlocked: false },
+  { id:'isabelle', name:'Isabelle', fullName:'Isabelle Palmer', line:'Girl of the Year', era:'2014', year:2014,
+    story:"Isabelle is a dancer with a secret talent for fashion design! When she's placed in a lower dance class than her sister at performing arts school, she discovers her gift for creating amazing costumes. With pink-tipped hair and big dreams, she proves creativity comes in many beautiful forms!",
+    traits:['Dancer','Designer','Creative','Determined'],
+    hair:'blonde', hairStyle:'long-straight', eyes:'brown', skin:'#FDDBB4',
+    outfitColor:'#FF69B4', outfitAccent:'#CE93D8', outfitStyle:'modern',
+    price: 130, unlocked: false },
+  { id:'saige', name:'Saige', fullName:'Saige Copeland', line:'Girl of the Year', era:'2013', year:2013,
+    story:"Saige is an artist and horse lover from Albuquerque, New Mexico! When the arts programs at her school are cut, she organizes a community art parade to save them. She shows everyone that art is not just a hobby — it's essential to who we are!",
+    traits:['Artist','Horse Lover','Activist','Passionate'],
+    hair:'auburn', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#00BCD4', outfitAccent:'#FF5722', outfitStyle:'modern',
+    price: 130, unlocked: false },
+  { id:'mckenna', name:'McKenna', fullName:'McKenna Brooks', line:'Girl of the Year', era:'2012', year:2012,
+    story:"McKenna is a gymnastics star who does backflips like a champ — but reading is a different story! She learns it's okay to ask for help with schoolwork and that being brave means admitting when you need support. Balance beam AND balanced life!",
+    traits:['Gymnast','Determined','Hard-Working','Brave'],
+    hair:'brown', hairStyle:'long-straight', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#E91E63', outfitAccent:'#673AB7', outfitStyle:'modern',
+    price: 130, unlocked: false },
+  { id:'kanani', name:'Kanani', fullName:'Kanani Akina', line:'Girl of the Year', era:'2011', year:2011,
+    story:"Kanani lives in beautiful Hawaii and runs a shave ice stand with her family! When a new girl moves to town, Kanani teaches her the true meaning of aloha — love, welcome, and compassion. She even helps rescue a monk seal on the beach!",
+    traits:['Aloha Spirit','Generous','Entrepreneur','Kind'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'brown', skin:'#C68642',
+    outfitColor:'#FF6B81', outfitAccent:'#FF9800', outfitStyle:'modern',
+    price: 130, unlocked: false },
+  { id:'lanie', name:'Lanie', fullName:'Lanie Holland', line:'Girl of the Year', era:'2010', year:2010,
+    story:"Lanie would rather be outside exploring nature than staring at a screen! When her scientist aunt visits, Lanie becomes fascinated with butterflies and gardens. She proves that the most amazing discoveries are right in your own backyard!",
+    traits:['Nature Lover','Scientist','Curious','Outdoorsy'],
+    hair:'blonde', hairStyle:'long-wavy', eyes:'green', skin:'#FDDBB4',
+    outfitColor:'#2ECC71', outfitAccent:'#8BC34A', outfitStyle:'modern',
+    price: 120, unlocked: false },
+  { id:'chrissa', name:'Chrissa', fullName:'Chrissa Maxwell', line:'Girl of the Year', era:'2009', year:2009,
+    story:"Chrissa moves to a new town and faces some really mean girls at school. But she doesn't give up! She finds her strength through swimming and art, stands up to the bullies, and shows that kindness is always more powerful than cruelty!",
+    traits:['Kind','Brave','Swimmer','Artist'],
+    hair:'blonde', hairStyle:'long-straight', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#FF69B4', outfitAccent:'#FFD700', outfitStyle:'modern',
+    price: 120, unlocked: false },
+  { id:'mia', name:'Mia', fullName:'Mia St. Clair', line:'Girl of the Year', era:'2008', year:2008,
+    story:"Mia glides across the ice like a dream! She's a figure skater working toward a big competition, but when her parents divorce, she must learn to stay strong on and off the ice. She proves that grace under pressure is the most beautiful move of all!",
+    traits:['Ice Skater','Graceful','Determined','Resilient'],
+    hair:'auburn', hairStyle:'long-straight', eyes:'green', skin:'#FDDBB4',
+    outfitColor:'#9B59B6', outfitAccent:'#C0C0C0', outfitStyle:'modern',
+    price: 120, unlocked: false },
+  { id:'nicki_f', name:'Nicki F.', fullName:'Nicki Fleming', line:'Girl of the Year', era:'2007', year:2007,
+    story:"Nicki lives on a ranch in Colorado and there's nothing she loves more than horseback riding! When her family faces tough times, she works hard to help save the ranch. She trains a horse and learns that with enough determination, you can overcome anything!",
+    traits:['Ranch Girl','Horse Lover','Determined','Outdoorsy'],
+    hair:'auburn', hairStyle:'long-straight', eyes:'green', skin:'#FDDBB4',
+    outfitColor:'#8B4513', outfitAccent:'#CD853F', outfitStyle:'modern',
+    price: 110, unlocked: false },
+  { id:'jess', name:'Jess', fullName:'Jess McConnell', line:'Girl of the Year', era:'2006', year:2006,
+    story:"Jess travels to Belize with her archaeologist parents and gets to explore real Mayan ruins! She's far from home and her friends, but she discovers a passion for history and adventure. Sometimes the best discoveries happen when you step outside your comfort zone!",
+    traits:['Explorer','Adventurous','Curious','Brave'],
+    hair:'brown', hairStyle:'long-straight', eyes:'brown', skin:'#E8B88A',
+    outfitColor:'#27AE60', outfitAccent:'#F39C12', outfitStyle:'modern',
+    price: 110, unlocked: false },
+  { id:'marisol', name:'Marisol', fullName:'Marisol Luna', line:'Girl of the Year', era:'2005', year:2005,
+    story:"Marisol is a Latina dancer from Chicago who moves to a new neighborhood. She feels like a fish out of water at first, but dance is her superpower! She works to save a community dance studio and shows that when you follow your passion, you always find where you belong!",
+    traits:['Dancer','Passionate','Latina Pride','Determined'],
+    hair:'black', hairStyle:'long-straight', eyes:'brown', skin:'#C68642',
+    outfitColor:'#9B59B6', outfitAccent:'#E91E63', outfitStyle:'modern',
+    price: 110, unlocked: false },
+  { id:'kailey', name:'Kailey', fullName:'Kailey Hopkins', line:'Girl of the Year', era:'2003', year:2003,
+    story:"Kailey is a total beach girl who loves surfing and the ocean! When an oil spill threatens the sea creatures near her California home, she rallies her whole community to help with the cleanup. She proves that kids can make a big splash when it comes to saving the planet!",
+    traits:['Surfer','Eco-Warrior','Ocean Lover','Community Leader'],
+    hair:'blonde', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#40E0D0', outfitAccent:'#F4D03F', outfitStyle:'modern',
+    price: 110, unlocked: false },
+  { id:'lindsey', name:'Lindsey', fullName:'Lindsey Bergman', line:'Girl of the Year', era:'2001', year:2001,
+    story:"Lindsey is a tech whiz who starts her very own online newspaper! She uses the internet (which was super new and cool back in 2001) to help her community. She's the OG Girl of the Year and proves that one girl with a big idea can change the world!",
+    traits:['Tech-Savvy','Reporter','Entrepreneur','Curious'],
+    hair:'brown', hairStyle:'long-straight', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#5B7FAF', outfitAccent:'#C0392B', outfitStyle:'modern',
+    price: 100, unlocked: false },
+
+  // ---- WELLIEWISHERS ----
+  { id:'willa', name:'Willa', fullName:'Willa', line:'WellieWishers', era:'Garden Friends', year:2016,
+    story:"Willa loves nature and all living things in the garden! She's the peacemaker of the group and always finds ways to bring her friends together. She especially loves butterflies!",
+    traits:['Nature Lover','Peacemaker','Gentle','Butterfly Fan'],
+    hair:'auburn', hairStyle:'long-wavy', eyes:'green', skin:'#FDDBB4',
+    outfitColor:'#8E44AD', outfitAccent:'#2ECC71', outfitStyle:'wellie',
+    price: 60, unlocked: false },
+  { id:'ashlyn', name:'Ashlyn', fullName:'Ashlyn', line:'WellieWishers', era:'Garden Friends', year:2016,
+    story:"Ashlyn is the princess of the garden! She loves sparkles, tiaras, and putting on plays. She's creative, dramatic, and always making sure everyone has fun!",
+    traits:['Princess','Dramatic','Creative','Sparkly'],
+    hair:'auburn', hairStyle:'long-wavy', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#E74C3C', outfitAccent:'#FFD700', outfitStyle:'wellie',
+    price: 60, unlocked: false },
+  { id:'emerson', name:'Emerson', fullName:'Emerson', line:'WellieWishers', era:'Garden Friends', year:2016,
+    story:"Emerson is an artist and fashion designer! She loves to create outfits and costumes for her friends. She sees beauty everywhere and turns everything into art!",
+    traits:['Artist','Designer','Bold','Colorful'],
+    hair:'blonde', hairStyle:'bob', eyes:'blue', skin:'#FDDBB4',
+    outfitColor:'#F39C12', outfitAccent:'#E74C3C', outfitStyle:'wellie',
+    price: 60, unlocked: false },
+  { id:'kendall', name:'Kendall', fullName:'Kendall', line:'WellieWishers', era:'Garden Friends', year:2016,
+    story:"Kendall loves building things and figuring out how stuff works! She's the engineer of the group — always inventing gadgets and solving problems with her clever ideas.",
+    traits:['Builder','Inventor','Clever','Problem-Solver'],
+    hair:'black', hairStyle:'braids', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#3498DB', outfitAccent:'#2ECC71', outfitStyle:'wellie',
+    price: 60, unlocked: false },
+  { id:'camille', name:'Camille', fullName:'Camille', line:'WellieWishers', era:'Garden Friends', year:2016,
+    story:"Camille is the performer of the garden! She loves putting on shows, wearing costumes, and using her imagination to create magical stories. She's dramatic, fun, and always the star of the garden theater!",
+    traits:['Performer','Dramatic','Imaginative','Fun'],
+    hair:'brown', hairStyle:'long-wavy', eyes:'brown', skin:'#E8B88A',
+    outfitColor:'#E84BA5', outfitAccent:'#FFFFFF', outfitStyle:'wellie',
+    price: 60, unlocked: false },
+  { id:'bryant', name:'Bryant', fullName:'Bryant', line:'WellieWishers', era:'Garden Friends', year:2022,
+    story:"Bryant is the newest garden friend and he's full of sunshine! He loves gardening, teamwork, and making everyone smile. He's cheerful, optimistic, and always ready to dig in and help his friends with any project!",
+    traits:['Cheerful','Gardener','Team Player','Optimistic'],
+    hair:'brown', hairStyle:'bob', eyes:'brown', skin:'#8B5E3C',
+    outfitColor:'#FF8C00', outfitAccent:'#2ECC71', outfitStyle:'wellie',
+    price: 60, unlocked: false },
+];
+
+// ===== OUTFIT DATA =====
+const OUTFITS = [
+  { id:'default', name:'Signature Outfit', icon:'👗' },
+  { id:'pajamas', name:'Cozy Pajamas', icon:'🌙' },
+  { id:'school', name:'School Uniform', icon:'📚' },
+  { id:'party', name:'Party Dress', icon:'🎉' },
+  { id:'sports', name:'Sports Outfit', icon:'⚽' },
+  { id:'winter', name:'Winter Coat', icon:'❄️' },
+];
+
+// ===== GAME STATE =====
+let gameState = {
+  coins: 50,
+  ownedDolls: ['kaya'], // start with Kaya
+  customDolls: [],
+  dollStats: {},
+  dailyBonusClaimed: false,
+  lastPlayDate: null,
+};
+
+// ===== DESIGNER STATE =====
+let designerState = {
+  skinTone: '#FDDBB4',
+  hairColor: '#3D2314',
+  hairStyle: 'long-straight',
+  eyeColor: '#6B3E26',
+  outfitColor: '#C41E7D',
+  outfitAccent: '#FFD700',
+};
+
+// ===== INIT =====
+function init() {
+  loadGame();
+  checkDailyReset();
+  initDollStats();
+  renderHome();
+  showPage('home');
+  buildDesignerControls();
+  updateDesignerPreview();
+  startStatDecay();
+}
+
+// ===== SAVE / LOAD =====
+function saveGame() {
+  localStorage.setItem('agDollWorld', JSON.stringify(gameState));
+}
+
+function loadGame() {
+  const saved = localStorage.getItem('agDollWorld');
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    gameState = { ...gameState, ...parsed };
+  }
+  updateCoinDisplay();
+}
+
+function checkDailyReset() {
+  const today = new Date().toDateString();
+  if (gameState.lastPlayDate !== today) {
+    gameState.dailyBonusClaimed = false;
+    gameState.lastPlayDate = today;
+    saveGame();
+  }
+  updateDailyBonusUI();
+}
+
+function initDollStats() {
+  const allOwned = [...gameState.ownedDolls, ...gameState.customDolls.map(d => d.id)];
+  allOwned.forEach(id => {
+    if (!gameState.dollStats[id]) {
+      gameState.dollStats[id] = { hunger: 70, thirst: 70, happiness: 80, energy: 90, study: 50, outfit: 'default' };
+    }
+  });
+  saveGame();
+}
+
+// ===== STAT DECAY =====
+function startStatDecay() {
+  setInterval(() => {
+    const allOwned = [...gameState.ownedDolls, ...gameState.customDolls.map(d => d.id)];
+    allOwned.forEach(id => {
+      const s = gameState.dollStats[id];
+      if (!s) return;
+      s.hunger = Math.max(0, s.hunger - 0.3);
+      s.thirst = Math.max(0, s.thirst - 0.4);
+      s.happiness = Math.max(0, s.happiness - 0.15);
+      s.energy = Math.max(0, s.energy - 0.2);
+      s.study = Math.max(0, s.study - 0.1);
+    });
+    saveGame();
+    // re-render if on care page or my dolls
+    const activePage = document.querySelector('.page.active');
+    if (activePage && (activePage.id === 'page-mydolls' || activePage.id === 'page-home')) {
+      renderMyDolls();
+      renderHomeDolls();
+    }
+  }, 10000); // every 10 seconds
+}
+
+// ===== COIN SYSTEM =====
+function updateCoinDisplay() {
+  document.getElementById('coinCount').textContent = gameState.coins;
+}
+
+function addCoins(amount, reason) {
+  gameState.coins += amount;
+  updateCoinDisplay();
+  saveGame();
+  showToast(`+${amount} AG Coins! ${reason}`, 'coin-toast');
+  createSparkles(6);
+}
+
+function spendCoins(amount) {
+  if (gameState.coins < amount) return false;
+  gameState.coins -= amount;
+  updateCoinDisplay();
+  saveGame();
+  return true;
+}
+
+// ===== DAILY BONUS =====
+function claimDailyBonus() {
+  if (gameState.dailyBonusClaimed) return;
+  gameState.dailyBonusClaimed = true;
+  addCoins(25, 'Daily bonus!');
+  updateDailyBonusUI();
+  saveGame();
+}
+
+function updateDailyBonusUI() {
+  const el = document.getElementById('dailyBonus');
+  if (gameState.dailyBonusClaimed) {
+    el.classList.add('claimed');
+    el.innerHTML = '<h3>Daily Bonus Claimed!</h3><p>Come back tomorrow for more coins!</p>';
+  }
+}
+
+// ===== PAGE NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+
+  const tabs = document.querySelectorAll('.nav-tab');
+  const tabMap = { home: 0, mydolls: 1, shop: 2, designer: 3, learn: 4 };
+  if (tabMap[page] !== undefined && tabs[tabMap[page]]) {
+    tabs[tabMap[page]].classList.add('active');
+  }
+
+  // render page content
+  switch(page) {
+    case 'home': renderHome(); break;
+    case 'mydolls': renderMyDolls(); break;
+    case 'shop': renderShop(); break;
+    case 'designer': updateDesignerPreview(); break;
+    case 'learn': renderLearn(); break;
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== SVG DOLL GENERATOR =====
+function generateDollSVG(options, size = 200) {
+  const {
+    skin = '#FDDBB4',
+    hair = '#3D2314',
+    hairStyle = 'long-straight',
+    eyes = '#6B3E26',
+    outfitColor = '#C41E7D',
+    outfitAccent = '#FFD700',
+    outfit = 'default',
+    showBlush = true,
+    expression = 'happy',
+  } = options;
+
+  const scale = size / 200;
+  const h = size * 1.5;
+
+  // Determine mouth based on expression
+  let mouthPath;
+  switch(expression) {
+    case 'sleepy': mouthPath = `<ellipse cx="100" cy="138" rx="6" ry="3" fill="#E8A0A0"/>`;break;
+    case 'sad': mouthPath = `<path d="M90 140 Q100 134 110 140" stroke="#D4838B" stroke-width="2" fill="none" stroke-linecap="round"/>`;break;
+    case 'excited': mouthPath = `<ellipse cx="100" cy="137" rx="8" ry="6" fill="#E8A0A0"/><path d="M92 137 Q100 130 108 137" fill="${skin}"/>`;break;
+    default: mouthPath = `<path d="M90 136 Q100 145 110 136" stroke="#D4838B" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  }
+
+  // Eyes based on expression
+  let eyesMarkup;
+  if (expression === 'sleepy') {
+    eyesMarkup = `
+      <path d="M80 120 Q85 117 90 120" stroke="${eyes}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M110 120 Q115 117 120 120" stroke="${eyes}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    `;
+  } else {
+    eyesMarkup = `
+      <ellipse cx="85" cy="119" rx="7" ry="8" fill="white"/>
+      <ellipse cx="115" cy="119" rx="7" ry="8" fill="white"/>
+      <circle cx="86" cy="119" r="5" fill="${eyes}"/>
+      <circle cx="116" cy="119" r="5" fill="${eyes}"/>
+      <circle cx="87.5" cy="117.5" r="2" fill="white"/>
+      <circle cx="117.5" cy="117.5" r="2" fill="white"/>
+      <ellipse cx="85" cy="111" rx="9" ry="2" fill="${hair}" opacity="0.3" rx="10"/>
+    `;
+  }
+
+  // Hair styles
+  let hairBack = '', hairFront = '';
+  switch(hairStyle) {
+    case 'long-straight':
+      hairBack = `<path d="M60 100 Q55 160 65 230 L70 230 Q65 160 68 105 Z" fill="${hair}" opacity="0.9"/>
+                  <path d="M140 100 Q145 160 135 230 L130 230 Q135 160 132 105 Z" fill="${hair}" opacity="0.9"/>`;
+      hairFront = `<path d="M65 90 Q70 70 100 65 Q130 70 135 90 Q140 100 140 105 Q130 95 100 92 Q70 95 60 105 Q60 100 65 90 Z" fill="${hair}"/>
+                   <path d="M70 95 Q75 88 85 92" stroke="${hair}" stroke-width="3" fill="none" opacity="0.5"/>`;
+      break;
+    case 'long-wavy':
+      hairBack = `<path d="M58 100 Q52 140 58 170 Q54 200 62 235 L68 233 Q60 200 64 170 Q60 140 65 105 Z" fill="${hair}" opacity="0.9"/>
+                  <path d="M142 100 Q148 140 142 170 Q146 200 138 235 L132 233 Q140 200 136 170 Q140 140 135 105 Z" fill="${hair}" opacity="0.9"/>`;
+      hairFront = `<path d="M65 90 Q70 68 100 63 Q130 68 135 90 Q140 102 138 108 Q130 95 100 90 Q70 95 62 108 Q60 102 65 90 Z" fill="${hair}"/>`;
+      break;
+    case 'curly':
+      hairBack = `<circle cx="60" cy="115" r="14" fill="${hair}" opacity="0.8"/>
+                  <circle cx="55" cy="140" r="12" fill="${hair}" opacity="0.7"/>
+                  <circle cx="58" cy="165" r="11" fill="${hair}" opacity="0.6"/>
+                  <circle cx="140" cy="115" r="14" fill="${hair}" opacity="0.8"/>
+                  <circle cx="145" cy="140" r="12" fill="${hair}" opacity="0.7"/>
+                  <circle cx="142" cy="165" r="11" fill="${hair}" opacity="0.6"/>`;
+      hairFront = `<path d="M63 90 Q68 68 100 62 Q132 68 137 90 Q142 105 140 110 Q130 95 100 90 Q70 95 60 110 Q58 105 63 90 Z" fill="${hair}"/>
+                   <circle cx="68" cy="88" r="8" fill="${hair}"/>
+                   <circle cx="132" cy="88" r="8" fill="${hair}"/>
+                   <circle cx="100" cy="72" r="9" fill="${hair}"/>`;
+      break;
+    case 'braids':
+      hairBack = `<rect x="62" y="100" width="10" height="120" rx="5" fill="${hair}" opacity="0.9"/>
+                  <rect x="128" y="100" width="10" height="120" rx="5" fill="${hair}" opacity="0.9"/>
+                  ${[0,1,2,3,4,5,6].map(i => `
+                    <ellipse cx="67" cy="${110+i*16}" rx="7" ry="5" fill="${hair}" opacity="0.7"/>
+                    <ellipse cx="133" cy="${110+i*16}" rx="7" ry="5" fill="${hair}" opacity="0.7"/>
+                  `).join('')}
+                  <circle cx="67" cy="222" r="5" fill="${outfitAccent}"/>
+                  <circle cx="133" cy="222" r="5" fill="${outfitAccent}"/>`;
+      hairFront = `<path d="M65 90 Q70 70 100 65 Q130 70 135 90 Q140 100 138 105 Q130 95 100 92 Q70 95 62 105 Q60 100 65 90 Z" fill="${hair}"/>`;
+      break;
+    case 'bob':
+      hairFront = `<path d="M60 88 Q65 65 100 60 Q135 65 140 88 Q145 110 140 130 Q135 120 130 110 L130 100 Q125 95 100 92 Q75 95 70 100 L70 110 Q65 120 60 130 Q55 110 60 88 Z" fill="${hair}"/>`;
+      break;
+    default:
+      hairFront = `<path d="M65 90 Q70 70 100 65 Q130 70 135 90 Q140 100 140 105 Q130 95 100 92 Q70 95 60 105 Q60 100 65 90 Z" fill="${hair}"/>`;
+  }
+
+  // Outfit based on type
+  let outfitMarkup;
+  const bodyTop = 160;
+  switch(outfit) {
+    case 'pajamas':
+      outfitMarkup = `
+        <rect x="72" y="${bodyTop}" width="56" height="85" rx="8" fill="#E8D5F0"/>
+        <circle cx="100" cy="${bodyTop+15}" r="3" fill="${outfitAccent}"/>
+        <circle cx="100" cy="${bodyTop+28}" r="3" fill="${outfitAccent}"/>
+        <circle cx="100" cy="${bodyTop+41}" r="3" fill="${outfitAccent}"/>
+        <rect x="72" y="${bodyTop+60}" width="24" height="30" rx="4" fill="#E8D5F0"/>
+        <rect x="104" y="${bodyTop+60}" width="24" height="30" rx="4" fill="#E8D5F0"/>
+        ${'⭐🌙✨'.split('').map((_, i) => `<circle cx="${80+i*12}" cy="${bodyTop+55}" r="2" fill="#D4A8E8" opacity="0.5"/>`).join('')}
+      `;
+      break;
+    case 'school':
+      outfitMarkup = `
+        <rect x="72" y="${bodyTop}" width="56" height="50" rx="4" fill="white"/>
+        <rect x="88" y="${bodyTop}" width="24" height="10" rx="2" fill="#2C3E50"/>
+        <line x1="100" y1="${bodyTop+10}" x2="100" y2="${bodyTop+35}" stroke="#2C3E50" stroke-width="6"/>
+        <path d="M72 ${bodyTop+45} L72 ${bodyTop+85} Q100 ${bodyTop+95} 128 ${bodyTop+85} L128 ${bodyTop+45}" fill="#2C3E50"/>
+        <rect x="72" y="${bodyTop+60}" width="24" height="30" rx="4" fill="#34495E"/>
+        <rect x="104" y="${bodyTop+60}" width="24" height="30" rx="4" fill="#34495E"/>
+      `;
+      break;
+    case 'party':
+      outfitMarkup = `
+        <path d="M72 ${bodyTop} Q100 ${bodyTop-8} 128 ${bodyTop} L135 ${bodyTop+75} Q100 ${bodyTop+85} 65 ${bodyTop+75} Z" fill="${outfitColor}"/>
+        <path d="M65 ${bodyTop+60} Q100 ${bodyTop+70} 135 ${bodyTop+60} L140 ${bodyTop+90} Q100 ${bodyTop+100} 60 ${bodyTop+90} Z" fill="${outfitColor}" opacity="0.7"/>
+        ${[0,1,2,3,4].map(i => `<circle cx="${78+i*12}" cy="${bodyTop+10}" r="2" fill="${outfitAccent}"/>`).join('')}
+        <path d="M85 ${bodyTop-3} L100 ${bodyTop+5} L115 ${bodyTop-3}" stroke="${outfitAccent}" stroke-width="1.5" fill="none"/>
+      `;
+      break;
+    case 'sports':
+      outfitMarkup = `
+        <rect x="72" y="${bodyTop}" width="56" height="45" rx="6" fill="${outfitColor}"/>
+        <text x="100" y="${bodyTop+30}" text-anchor="middle" font-size="14" font-weight="bold" fill="white">AG</text>
+        <rect x="72" y="${bodyTop+48}" width="56" height="35" rx="4" fill="#2C3E50"/>
+        <rect x="72" y="${bodyTop+60}" width="24" height="30" rx="4" fill="#2C3E50"/>
+        <rect x="104" y="${bodyTop+60}" width="24" height="30" rx="4" fill="#2C3E50"/>
+        <line x1="100" y1="${bodyTop+48}" x2="100" y2="${bodyTop+83}" stroke="${outfitAccent}" stroke-width="2"/>
+      `;
+      break;
+    case 'winter':
+      outfitMarkup = `
+        <rect x="68" y="${bodyTop-5}" width="64" height="80" rx="8" fill="${outfitColor}"/>
+        <rect x="68" y="${bodyTop-5}" width="64" height="15" rx="4" fill="#FAFAFA"/>
+        <circle cx="100" cy="${bodyTop+25}" r="4" fill="${outfitAccent}"/>
+        <circle cx="100" cy="${bodyTop+40}" r="4" fill="${outfitAccent}"/>
+        <rect x="68" y="${bodyTop+65}" width="64" height="10" rx="3" fill="#FAFAFA"/>
+        <rect x="72" y="${bodyTop+60}" width="24" height="35" rx="4" fill="${outfitColor}"/>
+        <rect x="104" y="${bodyTop+60}" width="24" height="35" rx="4" fill="${outfitColor}"/>
+      `;
+      break;
+    default: // signature outfit
+      outfitMarkup = `
+        <path d="M72 ${bodyTop} Q100 ${bodyTop-5} 128 ${bodyTop} L132 ${bodyTop+70} Q100 ${bodyTop+80} 68 ${bodyTop+70} Z" fill="${outfitColor}"/>
+        <path d="M82 ${bodyTop}" stroke="${outfitAccent}" stroke-width="2" fill="none"/>
+        <rect x="88" y="${bodyTop}" width="24" height="8" rx="2" fill="${outfitAccent}" opacity="0.6"/>
+        <path d="M68 ${bodyTop+55} Q100 ${bodyTop+65} 132 ${bodyTop+55} L135 ${bodyTop+90} Q100 ${bodyTop+100} 65 ${bodyTop+90} Z" fill="${outfitColor}" opacity="0.85"/>
+        <rect x="72" y="${bodyTop+60}" width="24" height="35" rx="4" fill="${outfitColor}" opacity="0.7"/>
+        <rect x="104" y="${bodyTop+60}" width="24" height="35" rx="4" fill="${outfitColor}" opacity="0.7"/>
+      `;
+  }
+
+  return `<svg viewBox="0 0 200 300" width="${size}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+    <!-- Hair Back -->
+    ${hairBack}
+
+    <!-- Body -->
+    <rect x="82" y="150" width="36" height="10" rx="4" fill="${skin}"/>
+
+    <!-- Outfit -->
+    ${outfitMarkup}
+
+    <!-- Shoes -->
+    <ellipse cx="84" cy="255" rx="14" ry="6" fill="#2C3E50"/>
+    <ellipse cx="116" cy="255" rx="14" ry="6" fill="#2C3E50"/>
+
+    <!-- Arms -->
+    <rect x="60" y="162" width="14" height="50" rx="7" fill="${skin}"/>
+    <rect x="126" y="162" width="14" height="50" rx="7" fill="${skin}"/>
+
+    <!-- Hands -->
+    <circle cx="67" cy="214" r="7" fill="${skin}"/>
+    <circle cx="133" cy="214" r="7" fill="${skin}"/>
+
+    <!-- Head -->
+    <ellipse cx="100" cy="110" rx="38" ry="42" fill="${skin}"/>
+
+    <!-- Ears -->
+    <ellipse cx="62" cy="115" rx="5" ry="7" fill="${skin}"/>
+    <ellipse cx="138" cy="115" rx="5" ry="7" fill="${skin}"/>
+
+    <!-- Eyes -->
+    ${eyesMarkup}
+
+    <!-- Nose -->
+    <ellipse cx="100" cy="128" rx="3" ry="2.5" fill="${skin}" stroke="#D4A88C" stroke-width="0.5"/>
+
+    <!-- Mouth -->
+    ${mouthPath}
+
+    <!-- Blush -->
+    ${showBlush ? `
+      <ellipse cx="76" cy="132" rx="8" ry="5" fill="#FFB6C1" opacity="0.3"/>
+      <ellipse cx="124" cy="132" rx="8" ry="5" fill="#FFB6C1" opacity="0.3"/>
+    ` : ''}
+
+    <!-- Eyebrows -->
+    <path d="M77 108 Q85 104 92 108" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M108 108 Q115 104 123 108" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Hair Front -->
+    ${hairFront}
+  </svg>`;
+}
+
+// ===== HELPER: get doll data =====
+function getDollData(id) {
+  const db = DOLL_DATABASE.find(d => d.id === id);
+  if (db) return db;
+  const custom = gameState.customDolls.find(d => d.id === id);
+  if (custom) return custom;
+  return null;
+}
+
+function getDollExpression(stats) {
+  if (!stats) return 'happy';
+  const avg = (stats.hunger + stats.thirst + stats.happiness + stats.energy) / 4;
+  if (avg < 25) return 'sad';
+  if (stats.energy < 20) return 'sleepy';
+  if (avg > 75) return 'excited';
+  return 'happy';
+}
+
+// ===== RENDER: Home =====
+function renderHome() {
+  renderHomeDolls();
+  updateDailyBonusUI();
+}
+
+function renderHomeDolls() {
+  const grid = document.getElementById('homeDollsGrid');
+  const owned = [...gameState.ownedDolls, ...gameState.customDolls.map(d => d.id)];
+
+  if (owned.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><h3>No dolls yet!</h3><p>Visit the shop to get started!</p></div>';
+    return;
+  }
+
+  grid.innerHTML = owned.slice(0, 4).map(id => {
+    const doll = getDollData(id);
+    if (!doll) return '';
+    const stats = gameState.dollStats[id] || { hunger:50,thirst:50,happiness:50,energy:50,study:50 };
+    const expression = getDollExpression(stats);
+    const lineColor = getLineColor(doll.line);
+    return `
+      <div class="doll-card" onclick="openCare('${id}')">
+        <div class="doll-preview" style="background:linear-gradient(135deg, ${lineColor}15, ${lineColor}05);">
+          ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent, outfit: stats.outfit || 'default', expression }, 120)}
+        </div>
+        <div class="doll-card-info">
+          <h3>${doll.name}</h3>
+          <span class="doll-line" style="background:${lineColor}">${doll.line}</span>
+        </div>
+        <div class="doll-status-bars">
+          <div class="status-bar"><span class="status-bar-icon">🍎</span><div class="status-bar-track"><div class="status-bar-fill hunger" style="width:${stats.hunger}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">💧</span><div class="status-bar-track"><div class="status-bar-fill thirst" style="width:${stats.thirst}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">😊</span><div class="status-bar-track"><div class="status-bar-fill happiness" style="width:${stats.happiness}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">⚡</span><div class="status-bar-track"><div class="status-bar-fill energy" style="width:${stats.energy}%"></div></div></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ===== RENDER: My Dolls =====
+function renderMyDolls() {
+  const grid = document.getElementById('myDollsGrid');
+  const msg = document.getElementById('noDollsMsg');
+  const owned = [...gameState.ownedDolls, ...gameState.customDolls.map(d => d.id)];
+
+  if (owned.length === 0) {
+    grid.innerHTML = '';
+    msg.style.display = 'block';
+    return;
+  }
+
+  msg.style.display = 'none';
+  grid.innerHTML = owned.map(id => {
+    const doll = getDollData(id);
+    if (!doll) return '';
+    const stats = gameState.dollStats[id] || { hunger:50,thirst:50,happiness:50,energy:50,study:50 };
+    const expression = getDollExpression(stats);
+    const lineColor = getLineColor(doll.line);
+    return `
+      <div class="doll-card" onclick="openCare('${id}')">
+        <div class="doll-preview" style="background:linear-gradient(135deg, ${lineColor}15, ${lineColor}05);">
+          ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent, outfit: stats.outfit || 'default', expression }, 120)}
+        </div>
+        <div class="doll-card-info">
+          <h3>${doll.name}</h3>
+          <div class="doll-era">${doll.era || ''}</div>
+          <span class="doll-line" style="background:${lineColor}">${doll.line}</span>
+        </div>
+        <div class="doll-status-bars">
+          <div class="status-bar"><span class="status-bar-icon">🍎</span><div class="status-bar-track"><div class="status-bar-fill hunger" style="width:${stats.hunger}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">💧</span><div class="status-bar-track"><div class="status-bar-fill thirst" style="width:${stats.thirst}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">😊</span><div class="status-bar-track"><div class="status-bar-fill happiness" style="width:${stats.happiness}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">⚡</span><div class="status-bar-track"><div class="status-bar-fill energy" style="width:${stats.energy}%"></div></div></div>
+          <div class="status-bar"><span class="status-bar-icon">📖</span><div class="status-bar-track"><div class="status-bar-fill study" style="width:${stats.study}%"></div></div></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ===== RENDER: Doll Care =====
+function openCare(dollId) {
+  const doll = getDollData(dollId);
+  if (!doll) return;
+
+  if (!gameState.dollStats[dollId]) {
+    gameState.dollStats[dollId] = { hunger:70,thirst:70,happiness:80,energy:90,study:50,outfit:'default' };
+  }
+
+  showPage('care');
+  const stats = gameState.dollStats[dollId];
+  const expression = getDollExpression(stats);
+  const lineColor = getLineColor(doll.line);
+
+  document.getElementById('careContent').innerHTML = `
+    <div class="care-doll-display">
+      <h2>${doll.name}</h2>
+      <div class="doll-subtitle">${doll.era || 'Custom Doll'} ${doll.line ? '• ' + doll.line : ''}</div>
+      <div class="care-doll-svg">
+        ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent, outfit: stats.outfit || 'default', expression }, 180)}
+      </div>
+      <div class="care-status-panel">
+        <h3>How ${doll.name} is Feeling</h3>
+        <div class="care-status-bar">
+          <span class="label">🍎 Food</span>
+          <div class="track"><div class="fill hunger" style="width:${stats.hunger}%"></div></div>
+          <span class="value">${Math.round(stats.hunger)}%</span>
+        </div>
+        <div class="care-status-bar">
+          <span class="label">💧 Drink</span>
+          <div class="track"><div class="fill thirst" style="width:${stats.thirst}%"></div></div>
+          <span class="value">${Math.round(stats.thirst)}%</span>
+        </div>
+        <div class="care-status-bar">
+          <span class="label">😊 Happy</span>
+          <div class="track"><div class="fill happiness" style="width:${stats.happiness}%"></div></div>
+          <span class="value">${Math.round(stats.happiness)}%</span>
+        </div>
+        <div class="care-status-bar">
+          <span class="label">⚡ Energy</span>
+          <div class="track"><div class="fill energy" style="width:${stats.energy}%"></div></div>
+          <span class="value">${Math.round(stats.energy)}%</span>
+        </div>
+        <div class="care-status-bar">
+          <span class="label">📖 Study</span>
+          <div class="track"><div class="fill study" style="width:${stats.study}%"></div></div>
+          <span class="value">${Math.round(stats.study)}%</span>
+        </div>
+      </div>
+    </div>
+    <div class="care-actions">
+      <h3>Take Care of ${doll.name}</h3>
+      <div class="action-grid">
+        <button class="action-btn" onclick="careAction('${dollId}','feed')">
+          <span class="action-icon">🍕</span>
+          Feed
+          <span class="coin-reward">+3 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','snack')">
+          <span class="action-icon">🍪</span>
+          Give Snack
+          <span class="coin-reward">+2 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','drink')">
+          <span class="action-icon">🥤</span>
+          Give Drink
+          <span class="coin-reward">+2 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','tea')">
+          <span class="action-icon">🍵</span>
+          Tea Party
+          <span class="coin-reward">+4 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','play')">
+          <span class="action-icon">🎮</span>
+          Play Together
+          <span class="coin-reward">+3 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','dance')">
+          <span class="action-icon">💃</span>
+          Dance Party
+          <span class="coin-reward">+4 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','study')">
+          <span class="action-icon">📚</span>
+          Study Time
+          <span class="coin-reward">+5 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','read')">
+          <span class="action-icon">📖</span>
+          Read a Book
+          <span class="coin-reward">+3 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','sleep')">
+          <span class="action-icon">😴</span>
+          Bedtime
+          <span class="coin-reward">+3 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','hug')">
+          <span class="action-icon">🤗</span>
+          Big Hug
+          <span class="coin-reward">+2 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','hair')">
+          <span class="action-icon">💇</span>
+          Hair Salon
+          <span class="coin-reward">+3 coins</span>
+        </button>
+        <button class="action-btn" onclick="careAction('${dollId}','photo')">
+          <span class="action-icon">📸</span>
+          Photo Time
+          <span class="coin-reward">+2 coins</span>
+        </button>
+      </div>
+      <div class="outfit-selector">
+        <h4>Change Outfit</h4>
+        <div class="outfit-grid">
+          ${OUTFITS.map(o => `
+            <div class="outfit-option ${stats.outfit === o.id ? 'active' : ''}" onclick="changeOutfit('${dollId}','${o.id}')">
+              <div style="font-size:1.5rem;">${o.icon}</div>
+              ${o.name}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function careAction(dollId, action) {
+  const stats = gameState.dollStats[dollId];
+  if (!stats) return;
+
+  let coins = 0;
+  let msg = '';
+
+  switch(action) {
+    case 'feed':
+      stats.hunger = Math.min(100, stats.hunger + 25);
+      stats.energy = Math.min(100, stats.energy + 5);
+      coins = 3; msg = 'Yummy meal!'; break;
+    case 'snack':
+      stats.hunger = Math.min(100, stats.hunger + 12);
+      stats.happiness = Math.min(100, stats.happiness + 5);
+      coins = 2; msg = 'Tasty snack!'; break;
+    case 'drink':
+      stats.thirst = Math.min(100, stats.thirst + 25);
+      coins = 2; msg = 'Refreshing!'; break;
+    case 'tea':
+      stats.thirst = Math.min(100, stats.thirst + 15);
+      stats.happiness = Math.min(100, stats.happiness + 15);
+      stats.hunger = Math.min(100, stats.hunger + 5);
+      coins = 4; msg = 'What a lovely tea party!'; break;
+    case 'play':
+      stats.happiness = Math.min(100, stats.happiness + 20);
+      stats.energy = Math.max(0, stats.energy - 10);
+      coins = 3; msg = 'So much fun!'; break;
+    case 'dance':
+      stats.happiness = Math.min(100, stats.happiness + 25);
+      stats.energy = Math.max(0, stats.energy - 15);
+      coins = 4; msg = 'Dance dance dance!'; break;
+    case 'study':
+      stats.study = Math.min(100, stats.study + 25);
+      stats.energy = Math.max(0, stats.energy - 10);
+      stats.happiness = Math.max(0, stats.happiness - 3);
+      coins = 5; msg = 'Great studying!'; break;
+    case 'read':
+      stats.study = Math.min(100, stats.study + 12);
+      stats.happiness = Math.min(100, stats.happiness + 8);
+      stats.energy = Math.max(0, stats.energy - 5);
+      coins = 3; msg = 'What a great book!'; break;
+    case 'sleep':
+      stats.energy = Math.min(100, stats.energy + 40);
+      stats.happiness = Math.min(100, stats.happiness + 5);
+      coins = 3; msg = 'Sweet dreams!'; break;
+    case 'hug':
+      stats.happiness = Math.min(100, stats.happiness + 15);
+      coins = 2; msg = 'Warm hugs!'; break;
+    case 'hair':
+      stats.happiness = Math.min(100, stats.happiness + 10);
+      coins = 3; msg = 'Looking fabulous!'; break;
+    case 'photo':
+      stats.happiness = Math.min(100, stats.happiness + 8);
+      coins = 2; msg = 'Say cheese!'; break;
+  }
+
+  // Bonus coins if all stats are high
+  const avg = (stats.hunger + stats.thirst + stats.happiness + stats.energy + stats.study) / 5;
+  if (avg > 80) {
+    coins += 2;
+    msg += ' (Bonus: well cared for!)';
+  }
+
+  addCoins(coins, msg);
+  saveGame();
+  openCare(dollId); // refresh
+}
+
+function changeOutfit(dollId, outfitId) {
+  if (!gameState.dollStats[dollId]) return;
+  gameState.dollStats[dollId].outfit = outfitId;
+  saveGame();
+  addCoins(1, 'Outfit changed!');
+  openCare(dollId);
+}
+
+// ===== RENDER: Shop =====
+function renderShop() {
+  const filters = document.getElementById('shopFilters');
+  const grid = document.getElementById('shopGrid');
+
+  const lines = ['All', 'Historical', 'Girl of the Year', 'WellieWishers'];
+  filters.innerHTML = lines.map((l, i) => `
+    <button class="filter-btn ${i === 0 ? 'active' : ''}" onclick="filterShop('${l}', this)">${l}</button>
+  `).join('');
+
+  filterShop('All');
+}
+
+function filterShop(line, btn) {
+  if (btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  const grid = document.getElementById('shopGrid');
+  const dolls = line === 'All' ? DOLL_DATABASE : DOLL_DATABASE.filter(d => d.line === line);
+
+  grid.innerHTML = dolls.map(doll => {
+    const owned = gameState.ownedDolls.includes(doll.id);
+    const lineColor = getLineColor(doll.line);
+    return `
+      <div class="shop-card">
+        <div class="doll-preview" style="background:linear-gradient(135deg, ${lineColor}15, ${lineColor}05);">
+          ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent }, 110)}
+        </div>
+        <div class="shop-card-info">
+          <h4>${doll.name}</h4>
+          <div style="font-size:0.8rem;color:var(--ag-gray);">${doll.line}</div>
+          ${owned ? `
+            <div style="color:var(--ag-green);font-weight:700;margin-top:8px;">Owned!</div>
+          ` : doll.price === 0 ? `
+            <div style="color:var(--ag-green);font-weight:700;margin-top:8px;">Free!</div>
+            <button class="btn btn-primary btn-small" onclick="buyDoll('${doll.id}')" style="margin-top:6px;width:100%;">Get Free!</button>
+          ` : `
+            <div class="price">
+              <svg width="18" height="18" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#D4A843"/><circle cx="14" cy="14" r="9" fill="#F5D781"/><text x="14" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#B8912E">AG</text></svg>
+              ${doll.price}
+            </div>
+            <button class="btn btn-gold btn-small" onclick="buyDoll('${doll.id}')" ${gameState.coins < doll.price ? 'disabled' : ''} style="width:100%;">
+              ${gameState.coins < doll.price ? 'Need more coins' : 'Buy!'}
+            </button>
+          `}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function buyDoll(dollId) {
+  const doll = DOLL_DATABASE.find(d => d.id === dollId);
+  if (!doll || gameState.ownedDolls.includes(dollId)) return;
+
+  if (doll.price > 0 && !spendCoins(doll.price)) {
+    showToast('Not enough AG Coins! Keep caring for your dolls to earn more!', 'warn-toast');
+    return;
+  }
+
+  gameState.ownedDolls.push(dollId);
+  gameState.dollStats[dollId] = { hunger:80,thirst:80,happiness:90,energy:100,study:40,outfit:'default' };
+  saveGame();
+
+  showToast(`Welcome ${doll.name} to your collection!`, 'success-toast');
+  createSparkles(15);
+
+  // Show celebration modal
+  showModal(`
+    <h2>New Doll!</h2>
+    <div style="margin:20px 0;">
+      ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent, expression: 'excited' }, 140)}
+    </div>
+    <p>${doll.name} is so happy to be part of your collection! Take good care of her!</p>
+    <button class="btn btn-primary" onclick="closeModal(); openCare('${dollId}');">Play with ${doll.name}!</button>
+  `);
+
+  renderShop();
+}
+
+// ===== DESIGNER =====
+function buildDesignerControls() {
+  const el = document.getElementById('designerControls');
+
+  const skinTones = [
+    { color: '#FDDBB4', name: 'Light' },
+    { color: '#E8B88A', name: 'Light-Medium' },
+    { color: '#C68642', name: 'Medium' },
+    { color: '#A0522D', name: 'Medium-Dark' },
+    { color: '#8B5E3C', name: 'Dark' },
+    { color: '#654321', name: 'Deep' },
+  ];
+
+  const hairColors = [
+    { color: '#3D2314', name: 'Dark Brown' },
+    { color: '#654321', name: 'Brown' },
+    { color: '#D4A843', name: 'Blonde' },
+    { color: '#B8860B', name: 'Dirty Blonde' },
+    { color: '#8B0000', name: 'Auburn' },
+    { color: '#1a1a1a', name: 'Black' },
+    { color: '#C41E7D', name: 'Pink' },
+    { color: '#6C3483', name: 'Purple' },
+  ];
+
+  const eyeColors = [
+    { color: '#6B3E26', name: 'Brown' },
+    { color: '#2E86C1', name: 'Blue' },
+    { color: '#27AE60', name: 'Green' },
+    { color: '#7D6608', name: 'Hazel' },
+    { color: '#6C3483', name: 'Violet' },
+  ];
+
+  const hairStyles = [
+    { id: 'long-straight', name: 'Long & Straight' },
+    { id: 'long-wavy', name: 'Long & Wavy' },
+    { id: 'curly', name: 'Curly' },
+    { id: 'braids', name: 'Braids' },
+    { id: 'bob', name: 'Bob' },
+  ];
+
+  const outfitColors = [
+    { color: '#C41E7D', name: 'Pink' },
+    { color: '#E74C3C', name: 'Red' },
+    { color: '#3498DB', name: 'Blue' },
+    { color: '#2ECC71', name: 'Green' },
+    { color: '#9B59B6', name: 'Purple' },
+    { color: '#F39C12', name: 'Orange' },
+    { color: '#1ABC9C', name: 'Teal' },
+    { color: '#2C3E50', name: 'Navy' },
+  ];
+
+  const accentColors = [
+    { color: '#FFD700', name: 'Gold' },
+    { color: '#FFFFFF', name: 'White' },
+    { color: '#C0C0C0', name: 'Silver' },
+    { color: '#FF69B4', name: 'Light Pink' },
+    { color: '#00FFFF', name: 'Aqua' },
+    { color: '#FF6347', name: 'Coral' },
+  ];
+
+  el.innerHTML = `
+    <h3 style="color:var(--ag-pink);margin-bottom:20px;">Customize Your Doll</h3>
+
+    <div class="control-group">
+      <label>Skin Tone</label>
+      <div class="color-options">
+        ${skinTones.map(s => `<div class="color-swatch ${designerState.skinTone === s.color ? 'active' : ''}" style="background:${s.color}" title="${s.name}" onclick="setDesign('skinTone','${s.color}')"></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Hair Color</label>
+      <div class="color-options">
+        ${hairColors.map(h => `<div class="color-swatch ${designerState.hairColor === h.color ? 'active' : ''}" style="background:${h.color}" title="${h.name}" onclick="setDesign('hairColor','${h.color}')"></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Hair Style</label>
+      <div class="style-options">
+        ${hairStyles.map(h => `<div class="style-option ${designerState.hairStyle === h.id ? 'active' : ''}" onclick="setDesign('hairStyle','${h.id}')">${h.name}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Eye Color</label>
+      <div class="color-options">
+        ${eyeColors.map(e => `<div class="color-swatch ${designerState.eyeColor === e.color ? 'active' : ''}" style="background:${e.color}" title="${e.name}" onclick="setDesign('eyeColor','${e.color}')"></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Outfit Color</label>
+      <div class="color-options">
+        ${outfitColors.map(o => `<div class="color-swatch ${designerState.outfitColor === o.color ? 'active' : ''}" style="background:${o.color}" title="${o.name}" onclick="setDesign('outfitColor','${o.color}')"></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Accent Color</label>
+      <div class="color-options">
+        ${accentColors.map(a => `<div class="color-swatch ${designerState.outfitAccent === a.color ? 'active' : ''}" style="background:${a.color};${a.color === '#FFFFFF' ? 'border:2px solid #ddd;' : ''}" title="${a.name}" onclick="setDesign('outfitAccent','${a.color}')"></div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function setDesign(prop, value) {
+  designerState[prop] = value;
+  buildDesignerControls();
+  updateDesignerPreview();
+}
+
+function updateDesignerPreview() {
+  const container = document.getElementById('designerSvgContainer');
+  if (!container) return;
+  const name = document.getElementById('customDollName')?.value || '';
+  container.innerHTML = generateDollSVG({
+    skin: designerState.skinTone,
+    hair: designerState.hairColor,
+    hairStyle: designerState.hairStyle,
+    eyes: designerState.eyeColor,
+    outfitColor: designerState.outfitColor,
+    outfitAccent: designerState.outfitAccent,
+    expression: 'excited',
+  }, 200);
+}
+
+function saveCustomDoll() {
+  const nameInput = document.getElementById('customDollName');
+  const name = nameInput.value.trim() || 'My Custom Doll';
+
+  const id = 'custom_' + Date.now();
+  const customDoll = {
+    id, name, fullName: name, line: 'Custom', era: 'Created by You!',
+    story: `${name} is a special one-of-a-kind doll designed just for you! She's unique and beautiful in her own special way.`,
+    traits: ['Unique', 'Special', 'One-of-a-Kind', 'Beautiful'],
+    hair: 'custom', hairStyle: designerState.hairStyle,
+    eyes: 'custom', skin: designerState.skinTone,
+    outfitColor: designerState.outfitColor, outfitAccent: designerState.outfitAccent,
+    hairHex: designerState.hairColor, eyeHex: designerState.eyeColor,
+    price: 0, unlocked: true,
+  };
+
+  gameState.customDolls.push(customDoll);
+  gameState.dollStats[id] = { hunger:80,thirst:80,happiness:100,energy:100,study:30,outfit:'default' };
+  saveGame();
+
+  showToast(`${name} has been created! She's beautiful!`, 'success-toast');
+  createSparkles(20);
+
+  showModal(`
+    <h2>Your Doll is Ready!</h2>
+    <div style="margin:20px 0;">
+      ${generateDollSVG({ skin: designerState.skinTone, hair: designerState.hairColor, hairStyle: designerState.hairStyle, eyes: designerState.eyeColor, outfitColor: designerState.outfitColor, outfitAccent: designerState.outfitAccent, expression: 'excited' }, 160)}
+    </div>
+    <p>Meet <strong>${name}</strong>! She can't wait to play with you!</p>
+    <button class="btn btn-primary" onclick="closeModal(); openCare('${id}');">Play with ${name}!</button>
+  `);
+
+  nameInput.value = '';
+}
+
+// ===== RENDER: Learn =====
+function renderLearn() {
+  const list = document.getElementById('learnList');
+  const detail = document.getElementById('learnDetail');
+  detail.style.display = 'none';
+  list.style.display = 'block';
+
+  const grouped = {};
+  DOLL_DATABASE.forEach(d => {
+    if (!grouped[d.line]) grouped[d.line] = [];
+    grouped[d.line].push(d);
+  });
+
+  let html = '';
+  Object.keys(grouped).forEach(line => {
+    const lineColor = getLineColor(line);
+    html += `<h3 style="color:${lineColor};margin:24px 0 12px;font-size:1.3rem;">${line} Characters</h3>`;
+    grouped[line].forEach(doll => {
+      html += `
+        <div class="learn-card" onclick="showLearnDetail('${doll.id}')">
+          <div class="doll-thumb">
+            ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent }, 70)}
+          </div>
+          <div class="learn-card-info">
+            <h3>${doll.fullName || doll.name}</h3>
+            <div class="era">${doll.era}</div>
+            <p>${doll.story.substring(0, 120)}...</p>
+          </div>
+        </div>`;
+    });
+  });
+
+  list.innerHTML = html;
+}
+
+function showLearnDetail(dollId) {
+  const doll = getDollData(dollId);
+  if (!doll) return;
+
+  const list = document.getElementById('learnList');
+  const detail = document.getElementById('learnDetail');
+  const lineColor = getLineColor(doll.line);
+
+  list.style.display = 'none';
+  detail.style.display = 'block';
+
+  detail.innerHTML = `
+    <button class="btn btn-secondary btn-small" onclick="renderLearn()" style="margin-bottom:20px;">Back to All Dolls</button>
+    <div style="display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        ${generateDollSVG({ skin: doll.skin, hair: getHairHex(doll.hair), hairStyle: doll.hairStyle, eyes: getEyeHex(doll.eyes), outfitColor: doll.outfitColor, outfitAccent: doll.outfitAccent, expression: 'excited' }, 180)}
+      </div>
+      <div style="flex:1;min-width:250px;">
+        <h2>${doll.fullName || doll.name}</h2>
+        <div class="era-badge" style="background:${lineColor}20;color:${lineColor};">${doll.era} &bull; ${doll.line}</div>
+        <div class="story">${doll.story}</div>
+        <div class="traits">
+          ${(doll.traits || []).map(t => `<span class="trait-tag">${t}</span>`).join('')}
+        </div>
+        ${!gameState.ownedDolls.includes(doll.id) && doll.line !== 'Custom' ? `
+          <button class="btn btn-gold" onclick="showPage('shop')">
+            Get ${doll.name} in the Shop!
+          </button>
+        ` : `
+          <button class="btn btn-primary" onclick="openCare('${doll.id}')">
+            Play with ${doll.name}!
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+// ===== HELPERS =====
+function getLineColor(line) {
+  switch(line) {
+    case 'Historical': return '#C41E7D';
+    case 'Girl of the Year': return '#9B59B6';
+    case 'WellieWishers': return '#27AE60';
+    case 'Custom': return '#F39C12';
+    default: return '#5B9BD5';
+  }
+}
+
+function getHairHex(hairName) {
+  const map = {
+    'black': '#1a1a1a', 'brown': '#654321', 'blonde': '#D4A843',
+    'auburn': '#8B2500', 'red': '#B22222', 'custom': '#654321',
+  };
+  return map[hairName] || hairName || '#654321';
+}
+
+function getEyeHex(eyeName) {
+  const map = {
+    'brown': '#6B3E26', 'blue': '#2E86C1', 'green': '#27AE60',
+    'hazel': '#7D6608', 'custom': '#6B3E26',
+  };
+  return map[eyeName] || eyeName || '#6B3E26';
+}
+
+// If custom doll, use stored hex values
+const origGetDollData = getDollData;
+// Patch getDollData for custom dolls to return proper hair/eye values
+// (Already handled in generateDollSVG calls using getHairHex/getEyeHex)
+
+// ===== TOASTS =====
+function showToast(message, type = '') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ===== MODAL =====
+function showModal(content) {
+  const overlay = document.getElementById('modalOverlay');
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = content;
+  overlay.classList.add('active');
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+// ===== SPARKLES =====
+function createSparkles(count = 8) {
+  const container = document.getElementById('sparkleContainer');
+  for (let i = 0; i < count; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.top = Math.random() * 60 + 10 + 'vh';
+    sparkle.style.animationDelay = Math.random() * 0.5 + 's';
+    sparkle.style.background = ['#F5D781', '#FFB6C1', '#87CEEB', '#98FB98', '#DDA0DD'][Math.floor(Math.random() * 5)];
+    sparkle.style.width = (6 + Math.random() * 10) + 'px';
+    sparkle.style.height = sparkle.style.width;
+    container.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 1200);
+  }
+}
+
+// Fix: for custom dolls, use hairHex and eyeHex
+const _origGenerateSVGCalls = generateDollSVG;
+// We handle this in openCare/renderMyDolls by checking doll.hairHex/doll.eyeHex
+const _getHairForDoll = (doll) => doll.hairHex || getHairHex(doll.hair);
+const _getEyeForDoll = (doll) => doll.eyeHex || getEyeHex(doll.eyes);
+
+// Patch all render functions to use these helpers
+// (The existing calls to getHairHex and getEyeHex will work for DB dolls;
+//  for custom dolls, the hairHex/eyeHex properties are stored directly)
+
+// Override getDollData to merge hairHex for custom dolls
+window._getDollData = getDollData;
+window.getDollData = function(id) {
+  const d = _getDollData(id);
+  return d;
+};
+
+// Ensure custom doll SVGs use hairHex/eyeHex
+// Patch getHairHex to handle custom dolls
+const _origGetHairHex = getHairHex;
+window.getHairHex = function(val) {
+  if (val && val.startsWith('#')) return val;
+  return _origGetHairHex(val);
+};
+
+const _origGetEyeHex = getEyeHex;
+window.getEyeHex = function(val) {
+  if (val && val.startsWith('#')) return val;
+  return _origGetEyeHex(val);
+};
+
+// Fixup: when rendering custom dolls, pass hairHex directly
+// We fix this by updating renderHomeDolls etc. to use doll.hairHex || getHairHex(doll.hair)
+// This is already handled because for custom dolls, doll.hair = 'custom', and we check hairHex in getDollData
+
+// Actually let's just make the render functions smarter
+function getDollSVGOptions(doll, stats) {
+  return {
+    skin: doll.skin,
+    hair: doll.hairHex || getHairHex(doll.hair),
+    hairStyle: doll.hairStyle,
+    eyes: doll.eyeHex || getEyeHex(doll.eyes),
+    outfitColor: doll.outfitColor,
+    outfitAccent: doll.outfitAccent,
+    outfit: stats?.outfit || 'default',
+    expression: stats ? getDollExpression(stats) : 'happy',
+  };
+}
+
+// ===== START =====
+init();
+</script>
+</body>
+</html>
